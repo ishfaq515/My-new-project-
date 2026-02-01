@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Institute</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; }
+    header { background: #333; color: #fff; padding: 1rem 0; text-align: center; }
+    nav { background: #444; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0.5rem; }
+    nav ul li { margin: 0 10px; }
+    nav ul li a { color: white; text-decoration: none; padding: 0.5rem; display: block; }
+    nav ul li a:hover { background: #555; border-radius: 5px; }
+    .search-box { margin-left: 20px; }
+    .search-box input { padding: 5px; border-radius: 5px; border: none; }
+    .search-box button { padding: 5px 10px; border: none; border-radius: 5px; background: #333; color: white; cursor: pointer; }
+    section { padding: 2rem; background: white; margin: 1rem auto; max-width: 900px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { color: #333; margin-bottom: 1rem; }
+    .btn { padding: 10px 20px; background: #333; color: #fff; border: none; cursor: pointer; border-radius: 5px; }
+    .btn:hover { background: #555; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 5px; }
+    input, textarea { width: 100%; padding: 8px; }
+    footer { text-align: center; padding: 1rem; background: #333; color: white; margin-top: 2rem; }
+    mark { background-color: yellow; }
+    @media (max-width: 600px) {
+      nav ul { flex-direction: column; }
+      .search-box { margin: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ABC Computer Institute</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#teachers">Teachers</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="search-box">
+        <input type="text" id="searchInput" placeholder="Search anything...">
+        <button onclick="searchText()">Search</button>
+      </li>
+    </ul>
+  </nav>  <section id="courses">
+    <h2>Online & Offline Courses</h2>
+    <p>We offer a wide range of courses including Web Development, Office Automation, Graphics Design and more.</p>
+    <button class="btn" onclick="toggleCourseDetails()">Show Offline Course Details</button>
+    <div id="offlineCourses" style="display:none; margin-top:1rem;">
+      <ul>
+        <li>MS Office (2 months)</li>
+        <li>Basic Web Designing (3 months)</li>
+        <li>Programming Fundamentals</li>
+      </ul>
+    </div>
+  </section>  <section id="admission">
+    <h2>Admission Form</h2>
+    <form id="admissionForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required />
+      </div>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </section>  <section id="events">
+    <h2>Our Events</h2>
+    <p>We regularly conduct workshops and competitions to enhance student learning.</p>
+  </section>  <section id="values">
+    <h2>Our Core Values</h2>
+    <ul>
+      <li>Honesty</li>
+      <li>Discipline</li>
+      <li>Community Contribution</li>
+    </ul>
+  </section>  <section id="teachers">
+    <h2>Meet Our Teachers</h2>
+    <p>All our instructors are certified and experienced professionals.</p>
+  </section>  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: abcinstitute@email.com</p>
+    <p>Phone: +92-300-0000000</p>
+    <p>Address: XYZ Road, Karachi, Pakistan</p>
+  </section>  <footer>
+    <p>&copy; 2025 ABC Computer Institute. All rights reserved.</p>
+  </footer>  <script>
+    function toggleCourseDetails() {
+      const div = document.getElementById("offlineCourses");
+      div.style.display = div.style.display === "none" ? "block" : "none";
+    }
+
+    document.getElementById("admissionForm").addEventListener("submit", function(e) {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      if (!name || !email) {
+        alert("Please fill in all fields.");
+        e.preventDefault();
+      } else {
+        alert("Thank you for submitting your admission form!");
+      }
+    });
+
+    function searchText() {
+      // Clear previous highlights
+      const marks = document.querySelectorAll("mark");
+      marks.forEach(mark => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      if (!input) return;
+
+      let found = false;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      while(walker.nextNode()) {
+        const node = walker.currentNode;
+        const value = node.nodeValue.toLowerCase();
+        const index = value.indexOf(input);
+        if (index !== -1) {
+          const span = document.createElement("mark");
+          span.textContent = node.nodeValue.substr(index, input.length);
+
+          const after = node.splitText(index);
+          after.nodeValue = after.nodeValue.substring(input.length);
+          node.parentNode.insertBefore(span, after);
+
+          span.scrollIntoView({ behavior: "smooth", block: "center" });
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) alert("No match found.");
+    }
+  </script></body>
+</html>
